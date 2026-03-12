@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Roblox Fan Oldal</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#121212;
+    color:white;
+    text-align:center;
+}
+
+header{
+    background:#e2231a;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.container{
+    padding:30px;
+}
+
+input{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:5px;
+    background:#e2231a;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#b71c16;
+}
+
+.games{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.game{
+    background:#1e1e1e;
+    padding:15px;
+    border-radius:10px;
+    width:200px;
+}
+
+.game img{
+    width:100%;
+    border-radius:10px;
+}
+
+#robuxBox{
+    margin-top:20px;
+    font-size:20px;
+}
+
+footer{
+    background:#111;
+    padding:15px;
+    margin-top:40px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+Roblox Weboldal
+</header>
+
+<div class="container">
+
+<!-- 🔐 BEJELENTKEZÉS -->
+<h2>Bejelentkezés</h2>
+<input type="text" id="username" placeholder="Felhasználónév">
+<input type="password" id="password" placeholder="Jelszó">
+<br>
+<button onclick="login()">Bejelentkezés</button>
+
+<p id="loginStatus"></p>
+
+<!-- 💎 ROBUX SZÁMLÁLÓ -->
+<div id="robuxSection" style="display:none;">
+    <div id="robuxBox">
+        💎 Robux: <span id="robux">67</span>
+    </div>
+    <button onclick="addRobux()">+100 Robux</button>
+</div>
+
+<!-- 🎮 JÁTÉK LISTA -->
+<div id="gamesSection" style="display:none;">
+    <h2>Népszerű Játékok</h2>
+
+    <div class="games">
+        <div class="game">
+            <img src="https://tr.rbxcdn.com/180DAY-53845506ae0786d84cd62feef083f1ea/768/432/Image/Webp/noFilter alt="Adopt Me">
+            <h3>Adopt Me</h3>
+        </div>
+
+        <div class="game">
+            <img src="https://tr.rbxcdn.com/180DAY-5cd26374a411e2d4a741e6ac8c752458/768/432/Image/Webp/noFilter" alt="Brookhaven">
+            <h3>Brookhaven</h3>
+        </div>
+
+        <div class="game">
+            <img src="https://tr.rbxcdn.com/180DAY-134b47130e25f3c688ebd1ab54456e01/768/432/Image/Webp/noFilter" alt="Blox Fruits">
+            <h3>Blox Fruits</h3>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<footer>
+© 2026 Roblox Oldal
+</footer>
+
+<script>
+let robux = 6769;
+
+function login(){
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(user !== "" && pass !== ""){
+        document.getElementById("loginStatus").innerHTML = "Sikeres bejelentkezés, " + user + "!";
+        document.getElementById("robuxSection").style.display = "block";
+        document.getElementById("gamesSection").style.display = "block";
+    } else {
+        document.getElementById("loginStatus").innerHTML = "Tölts ki minden mezőt!";
+    }
+}
+
+function addRobux(){
+    robux += 10;
+    document.getElementById("robux").innerHTML = robux;
+}
+</script>
+
+</body>
+</html>
